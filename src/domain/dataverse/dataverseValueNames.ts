@@ -44,10 +44,9 @@ export function createDataverseValueDescriber(index: DataverseValueNameIndex): D
   };
 }
 
-/** One name per value keeps the map readable; names are already ranked best-first. */
+/** Shows the best name instead of the raw value (never both); turn names off to see the values. */
 export function formatDataverseValueLabel(value: string, names: readonly string[]): string {
-  const best = names[0];
-  return best ? `${value} · ${best}` : value;
+  return names[0] ?? value;
 }
 
 // Test classes often copy real values; prefer the production constant on a tie.

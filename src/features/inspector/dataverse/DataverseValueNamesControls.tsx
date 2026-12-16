@@ -7,7 +7,7 @@ export function DataverseValueNamesControls() {
   if (!names) return null;
   return (
     <div className="dataverse-names-controls">
-      <label>
+      <label title="On: show source constant names instead of raw values. Off: show the raw values.">
         <input type="checkbox" checked={names.enabled} onChange={(event) => names.setEnabled(event.target.checked)} />
         Source names
       </label>

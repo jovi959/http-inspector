@@ -57,13 +57,13 @@ describe("Dataverse value names", () => {
     expect(describe("field_count", "0")).toEqual([]);
   });
 
-  test("labels a value with its single best name", () => {
+  test("labels a value with its best name instead of the value, never both", () => {
     expect(formatDataverseValueLabel("100000033", [])).toBe("100000033");
-    expect(formatDataverseValueLabel("100000033", ["A.One"])).toBe("100000033 · A.One");
-    expect(formatDataverseValueLabel("100000001", ["A.One", "B.Two", "C.Three", "D.Four"])).toBe("100000001 · A.One");
+    expect(formatDataverseValueLabel("100000033", ["A.One"])).toBe("A.One");
+    expect(formatDataverseValueLabel("100000001", ["A.One", "B.Two", "C.Three", "D.Four"])).toBe("A.One");
   });
 
-  test("shows source names on filter value nodes only when a describer is given", () => {
+  test("shows a source name instead of the value only when a describer is given", () => {
     const filter = "field_category eq 100000033 and (field_assignto eq 100000001 or field_assignto eq 100000002) and relation_workflow/any(p: p/_field_stage eq aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee)";
     const map = createDataverseMap({ method: "GET", url: `/saas/d365/v9.2/sample_records?$select=field_title&$filter=${filter}` })!;
 
@@ -71,10 +71,10 @@ describe("Dataverse value names", () => {
     const plain = renderDataverseClassDiagram(map).split("\n");
 
     expect(named).toEqual(expect.arrayContaining([
-      "    class V1[\"100000033 · Categories.PrimaryCategoryCode\"]",
-      "    class V2A[\"100000001 · Assignment.AssignedToQueue\"]",
+      "    class V1[\"Categories.PrimaryCategoryCode\"]",
+      "    class V2A[\"Assignment.AssignedToQueue\"]",
       "    class V2B[\"100000002\"]",
-      "    class V3[\"aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee · Stages.ReviewStage\"]",
+      "    class V3[\"Stages.ReviewStage\"]",
     ]));
     expect(plain).toEqual(expect.arrayContaining(["    class V1[\"100000033\"]", "    class V2A[\"100000001\"]"]));
   });
